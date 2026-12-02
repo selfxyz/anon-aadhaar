@@ -1,0 +1,15 @@
+# gitleaks ignore list: fingerprints (commit:file:rule:line) of findings the secret scan skips.
+# Every entry was reviewed on 2026-12-02: false positives and test fixtures only; real secrets are never listed here.
+# A new finding is not covered by this file; triage it before adding a line.
+
+# false positive: vendored Yarn release bundle (.yarn/releases/yarn-4.3.1.cjs)
+ca87107a8e0d17574fe0b11c2adf6fdd25c1884d:.yarn/releases/yarn-4.3.1.cjs:aws-access-token:149
+ca87107a8e0d17574fe0b11c2adf6fdd25c1884d:.yarn/releases/yarn-4.3.1.cjs:generic-api-key:567
+
+# false positive: bundled node-forge build output (packages/core/dist/index.js)
+1b9efa501cff3cf25dc260b060bf611229e316a4:packages/core/dist/index.js:generic-api-key:12756
+1b9efa501cff3cf25dc260b060bf611229e316a4:packages/core/dist/index.js:generic-api-key:8069
+1b9efa501cff3cf25dc260b060bf611229e316a4:packages/core/dist/index.js:generic-api-key:8184
+
+# test fixture or sample: test RSA key (packages/circuits/assets/testPrivateKey.pem)
+bf9c9b224ea05fc52da7d9f67c33bd28ad493c64:packages/circuits/assets/testPrivateKey.pem:private-key:1
