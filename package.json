@@ -54,10 +54,17 @@
     "monorepo"
   ],
   "packageManager": "yarn@4.3.1",
+  "//": [
+    "resolutions: diff@npm:^7.0.0 -> ^8.0.3 fixes GHSA-73rr-hh4g-fpgx (mocha 11 under hardhat only calls diff.createPatch)",
+    "resolutions: glob@npm:^10.2.2 and glob@npm:^10.4.5 -> ^13.0.7 fix GHSA-3g3m-2fjr-6pw4 (cacache and mocha 11 only use glob(), glob.sync() and glob.hasMagic())"
+  ],
   "resolutions": {
     "bn.js@npm:4.11.6": "4.12.3",
     "cookie@npm:^0.4.1": "^0.7.2",
+    "diff@npm:^7.0.0": "^8.0.3",
     "fast-xml-parser@npm:4.2.5": "^5.12.1",
+    "glob@npm:^10.2.2": "^13.0.7",
+    "glob@npm:^10.4.5": "^13.0.7",
     "minimatch@npm:9.0.3": "11.0.9",
     "minimatch@npm:^9.0.4": "11.0.9",
     "minimatch@npm:^9.0.5": "11.0.9",
