@@ -56,24 +56,29 @@
   "packageManager": "yarn@4.3.1",
   "//": [
     "resolutions: diff@npm:^7.0.0 -> ^8.0.3 fixes GHSA-73rr-hh4g-fpgx (mocha 11 under hardhat only calls diff.createPatch)",
-    "resolutions: glob@npm:^10.2.2 and glob@npm:^10.4.5 -> ^13.0.7 fix GHSA-3g3m-2fjr-6pw4 (cacache and mocha 11 only use glob(), glob.sync() and glob.hasMagic())"
+    "resolutions: glob@npm:^10.x -> 14.0.6 and minimatch -> 11.0.9 fix the glob/minimatch advisories (cacache and mocha 11 only use glob(), glob.sync() and glob.hasMagic())",
+    "resolutions: tar@npm:^7.4.3 -> 8.0.2 fixes the tar advisories; tar 8 needs Node >= 22 and drops the stream form of extract(), so node-gyp 11 is patched (.yarn/patches) to pass the header download as `input`",
+    "resolutions: ws 8.18.0 / 8.21.0 (ethers) -> 8.23.1 fixes the ws advisory"
   ],
   "resolutions": {
     "bn.js@npm:4.11.6": "4.12.3",
     "cookie@npm:^0.4.1": "^0.7.2",
     "diff@npm:^7.0.0": "^8.0.3",
     "fast-xml-parser@npm:4.2.5": "^5.12.1",
-    "glob@npm:^10.2.2": "^13.0.7",
-    "glob@npm:^10.4.5": "^13.0.7",
+    "glob@npm:^10.2.2": "14.0.6",
+    "glob@npm:^10.4.5": "14.0.6",
     "minimatch@npm:9.0.3": "11.0.9",
+    "minimatch@npm:^11.0.5": "11.0.9",
     "minimatch@npm:^9.0.4": "11.0.9",
     "minimatch@npm:^9.0.5": "11.0.9",
-    "node-gyp@npm:latest": "^11.5.0",
+    "node-gyp@npm:latest": "patch:node-gyp@npm%3A11.5.0#~/.yarn/patches/node-gyp-npm-11.5.0-6cfe9d790c.patch",
     "serialize-javascript@npm:^6.0.2": "^7.1.4",
+    "tar@npm:^7.4.3": "8.0.2",
     "tmp@npm:0.0.33": "^0.2.7",
     "underscore@npm:1.13.6": "1.13.8",
     "undici@npm:^5.14.0": "^6.29.1",
     "uuid": "^11.1.1",
-    "ws@npm:8.18.0": "8.21.0"
+    "ws@npm:8.18.0": "8.23.1",
+    "ws@npm:8.21.0": "8.23.1"
   }
 }
